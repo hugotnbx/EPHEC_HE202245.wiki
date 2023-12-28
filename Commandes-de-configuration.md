@@ -1,5 +1,6 @@
 # Routeur
 
+```
 enable
 !
 configure terminal
@@ -34,6 +35,7 @@ ip route 0.0.0.0 0.0.0.0 xxxx
 end
 !
 copy running-config startup-config
+```
 
 
 # Switch
