@@ -7,13 +7,20 @@ configure terminal
 !
 hostname xxxx
 !
-ip domain-name formation.lab
+ip domain-name xxxx
+!
+line console 0
+ password xxxx
+ login
+!
+service password-encryption
 !
 ip ssh version 2
 !
 line vty 0 4
  login local
  transport input ssh
+ access-class xx in/out
 !
 crypto key generate rsa 
  1024
@@ -21,6 +28,12 @@ crypto key generate rsa
 interface xxxx
  ip address xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx
  no shutdown
+ ip nat inside
+!
+interface xxxx
+ ip address xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx
+ no shutdown
+ ip nat outside
 !
 interface xxxx0/1
  no ip address
@@ -29,6 +42,15 @@ interface xxxx0/1
 interface xxxx0/1.1
  encapsulation dot1Q 1
  ip address xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx
+ ip helper-address xxx.xxx.xxx.xxx
+!
+ip access-list standard xx
+ deny xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx/any
+ permit xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx/any
+!
+ip nat inside source list xx interface xxxx overload
+!
+access-list 1 permit xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx
 !
 ip route 0.0.0.0 0.0.0.0 xxxx
 !
@@ -51,11 +73,18 @@ username xxxx secret xxxx
 !
 ip domain-name xxxx
 !
+line console 0
+ password xxxx
+ login
+!
+service password-encryption
+!
 ip ssh version 2
 !
 line vty 0 15
  login local
  transport input ssh
+ access-class xx in/out
 !
 crypto key generate rsa
  1024 
@@ -76,6 +105,10 @@ interface vlan xx
  ip address xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx
 !
 ip default-gateway xxx.xxx.xxx.xxx
+!
+ip access-list standard xx
+ deny xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx/any
+ permit xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx/any
 !
 end
 !
@@ -98,11 +131,18 @@ username xxxx secret xxxx
 !
 ip domain-name xxxx
 !
+line console 0
+ password xxxx
+ login
+!
+service password-encryption
+!
 ip ssh version 2
 !
 line vty 0 4
  login local
  transport input ssh
+ access-class xx in/out
 !
 crypto key generate rsa
  1024 
@@ -119,6 +159,15 @@ interface xxxx
 !
 interface vlan xx
  ip address xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx
+ ip helper-address xxx.xxx.xxx.xxx
+!
+ip access-list standard xx
+ deny xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx/any
+ permit xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx/any
+!
+ip nat inside source list xx interface xxxx overload
+!
+access-list 1 permit xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx
 !
 end
 !
@@ -133,7 +182,20 @@ router rip
  version 2
  network xxx.xxx.xxx.xxx
  passive-interface vlan xx
- passive-interface xxxx0/1.1
+ passive-interface xxxx
+ default-information originate
+```
+
+
+# OSPF (Routeur - Switch L3)
+
+```
+router ospf 1
+ auto-cost reference-bandwidth 1000
+ network xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx area 0
+ network xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx area 0
+ passive-interface xxxx
+ passive-interface vlan xx
  default-information originate
 ```
 
@@ -154,4 +216,11 @@ interface xxxx
  switchport trunk native vlan xx
  switchport trunk encapsulation dot1q
  switchport mode trunk
+```
+
+
+# STP (Switch)
+
+```
+spanning-tree vlan xx root primary
 ```
