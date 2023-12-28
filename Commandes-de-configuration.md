@@ -40,6 +40,7 @@ copy running-config startup-config
 
 # Switch
 
+```
 enable
 !
 configure terminal
@@ -79,10 +80,12 @@ ip default-gateway xxx.xxx.xxx.xxx
 end
 !
 copy running-config startup-config
+```
 
 
 # Switch L3
 
+```
 enable
 !
 configure terminal
@@ -120,28 +123,35 @@ interface vlan xx
 end
 !
 copy running-config startup-config
+```
 
 
 # RIP (Routeur - Switch L3)
 
+```
 router rip
  version 2
  network xxx.xxx.xxx.xxx
  passive-interface vlan xx
  passive-interface xxxx0/1.1
  default-information originate
+```
 
 
 # Native VLAN (Switch)
 
+```
 interface xxxx
  switchport trunk native vlan xx
  switchport mode trunk
+```
 
 
 # Native VLAN (Switch L3)
 
+```
 interface xxxx
  switchport trunk native vlan xx
  switchport trunk encapsulation dot1q
  switchport mode trunk
+```
