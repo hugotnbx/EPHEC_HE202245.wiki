@@ -1,1 +1,1 @@
-Welcome to the HE202245_reseaux2_T203 wiki!
+Wiki pour le BAC de Technologies de l'informatique
