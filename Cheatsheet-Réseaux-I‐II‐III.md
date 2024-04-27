@@ -300,7 +300,31 @@ ip dhcp pool DHCP_POOL
  dns-server xxx.xxx.xxx.xxx
 ```
 
-# DHCP (IPv6)
+# SLAAC
+
+```
+interface xxxx
+ ipv6 enable
+ ipv6 address autoconfig
+ no shutdown
+```
+
+# DHCP Stateless (IPv6)
+
+```
+ipv6 dhcp pool POOL_DHCP
+ dns-server xxx:xxx:xxx:x::x
+ domain-name xxxx
+!
+interface xxxx
+ ipv6 enable
+ ipv6 address autoconfig
+ ipv6 dhcp server DHCP_POOL
+ ipv6 nd other-config-flag
+ no shutdown
+```
+
+# DHCP Statefull (IPv6)
 
 ```
 ipv6 local pool ISP-POOL xxx:xxx:xxx::/xx xx
@@ -313,10 +337,8 @@ ipv6 dhcp pool POOL_DHCP
 !
 interface xxxx
  ipv6 enable
- ipv6 address autoconfig
- ipv6 address xxx:xxx:xxx:xxx::x/xx
  ipv6 dhcp server DHCP_POOL
- ipv6 nd other-config-flag
+ ipv6 nd managed-config-flag
  no shutdown
 ```
 
@@ -369,11 +391,23 @@ ipv6 route xxx:xxx:x::/xx xxx::x
 # HSRP
 
 ```
+*** RT-01 ***
+
 interface xxxx
  ip address xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx
  standby version 2
  standby 1 ip xxx.xxx.xxx.xxx
  standby 1 priority 105
+ standby 1 preempt
+ standby 1 track xxxx
+ no shutdown
+
+*** RT-02 ***
+
+interface xxxx
+ ip address xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx
+ standby version 2
+ standby 1 ip xxx.xxx.xxx.xxx
  standby 1 preempt
  standby 1 track xxxx
  no shutdown
