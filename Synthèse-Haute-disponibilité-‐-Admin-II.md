@@ -163,3 +163,29 @@ Lorsque l'application veut écrire des données, elle les envoie à la cache qui
 
 ![Write back](https://github.com/hugotnbx/EPHEC_HE202245/assets/145661967/1f934382-04be-4cd1-8808-ad753af5472c)
 
+## Cache Pre-fetching
+
+Récupération des données avant qu’elles ne soient demandées pour améliorer les performances.
+
+## Gestion de la mise en cache 
+
+- En HTTP, la durée de mise mise en cache peut être controlée par :
+  - le champ "Expires"
+  - le champ "Cache-Control: max-age=<value>"
+- Durée de mise en cache :
+  - courte : données dynamiques
+  - longue : données statiques
+
+## Eviction de cache
+
+La capacité mémoire d’une cache étant limitée, il faut parfois supprimer des données de la cache avant leur expiration.
+- LRU : Least Recently Used
+- LFU : Least Frequently Used
+- Shortest TTL
+- Random
+
+# CDN (Content Delivery Network)
+
+Ensemble de proxy caches appartenant à un fournisseur qui sont éparpillés géographiquement et dont les données peuvent être synchronisées depuis un serveur principal.
+
+Objectif : permettent aux clients de récupérer les données auprès de serveurs caches qui leur sont proches et donc d'améliorer les performances.
