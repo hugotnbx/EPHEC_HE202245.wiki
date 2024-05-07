@@ -90,3 +90,76 @@ Avantage : permet de garantir la persistance des sessions
 Implémentation : calcul d’un hash sur base de l’IP source
 
 ### Algorithmes pondérés 
+
+Les algorithmes pondérés sont utilisés si les serveurs n'ont pas les mêmes capacités hardware. Via l'algorithme on enverra plus de requêtes au serveur qui peut soutenir plus de charges que les autres.
+
+### Load Balancers connus
+
+- HAProxy : HA et Load Balancing pour les applications TCP et HTTP
+- nginx : Serveur web pouvant être utilisé comme Reverse Proxy, proxy mail, Load Balancer, cache HTTP, etc
+- Traefik : Load Balancer et Reverse Proxy HTTP adapté aux micro services, avec auto-découverte des services 
+
+### Redondance
+
+Le Load Balancer ne doit pas constituer de SPOF (Single Point Of Failure)
+
+![LB](https://github.com/hugotnbx/EPHEC_HE202245/assets/145661967/ef3092de-afb9-4b89-b591-6cc07869b609)
+
+### Load Balancer VS API Gateway
+
+![LB VS API](https://github.com/hugotnbx/EPHEC_HE202245/assets/145661967/e3d1d67a-b140-4610-a40d-3657f8046425)
+
+# Caching
+
+Objectif : stocker temporairement une donnée dans une mémoire intermédiaire plus rapide que la mémoire principale afin d’accélérer les accès ultérieurs à cette donnée.
+
+Optimisation : utiliser la mémoire rapide pour les données à accès fréquent.
+
+Hiérarchie des mémoires : les mémoires les plus rapides sont les plus chères par unité de mémoire.
+
+## Différents types de caches
+
+- Caches DNS au niveau de l'OS
+- Caches Web au niveau des navigateurs
+
+## Caches HTTP
+
+Dans les architectures web, on trouve des caches dans : 
+- le navigateur 
+- le Proxy
+- le Reverse Proxy
+- le CDN
+- la base de données
+
+## Caching strategies
+
+### Lecture Cache Aside
+
+L'application lit les données dans la cache. Si elle ne les trouvent pas (cache miss), elle les lit dans la base de données. Après avoir lu dans la base de données, l'application met à jour la cache en y mettant les données dedans.
+
+![Cache aside](https://github.com/hugotnbx/EPHEC_HE202245/assets/145661967/fd85a364-2113-4625-af99-635f3945a228)
+
+### Lecture Read Through
+
+L'application lit les données dans la cache. Si les données ne se trouvent pas dans la cache (cache miss), la cache les lit dans la base de données. En lisant dans la base de données, la cache se met à jour et peut à son tour renvoyer les données à l'application. 
+
+![Read through](https://github.com/hugotnbx/EPHEC_HE202245/assets/145661967/d49a4a0d-91bc-4163-aa31-6b9d53aac60a)
+
+### Ecriture Write Around
+
+L'application écrit des données dans la base de données. La cache n'est mise à jour (par l'application après avoir lu dans la base de données) que lors de la prochaine lecture de ces données.
+
+![Write around](https://github.com/hugotnbx/EPHEC_HE202245/assets/145661967/c12d2feb-d653-4828-a496-519246f3a874)
+
+### Ecriture Write Through
+
+Lorsque l'application veut écrire des données, elle les envoie à la cache qui se charge ensuite de les écrire dans la base de données.
+
+![Write through](https://github.com/hugotnbx/EPHEC_HE202245/assets/145661967/12bdcb8c-4d77-4f97-9b78-381938ab2b79)
+
+### Ecriture Write Back
+
+Lorsque l'application veut écrire des données, elle les envoie à la cache qui se charge ensuite de les écrire dans la base de données de manière asynchrone (lorsque la charge le permet). Ce qui veut dire que les données de la cache ne sont pas toujours à jour.
+
+![Write back](https://github.com/hugotnbx/EPHEC_HE202245/assets/145661967/1f934382-04be-4cd1-8808-ad753af5472c)
+
