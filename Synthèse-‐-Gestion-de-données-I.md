@@ -131,3 +131,42 @@ Résultat:
 | NEUMAN |
 | MONTI |
 | JACOB |
+
+# Structure cyclique
+
+Code DDL de la structure:
+
+```
+CREATE TABLE EMPLOYE (
+    EMPLOYEID INT NOT NULL,
+    NOM VARCHAR(100) NOT NULL,
+    SUPERVISORID INT,
+    PRIMARY KEY (EMPLOYEID),
+    FOREIGN KEY (SUPERVISORID) REFERENCES EMPLOYE(EMPLOYEID)
+);
+```
+
+## Structure cyclique indirecte 
+
+Les structures cycliques indirectes dans les bases de données impliquent des relations entre les entités qui forment des cycles à travers plusieurs niveaux de connexions intermédiaires.
+
+![Capture d'écran 2024-05-28 170441](https://github.com/hugotnbx/EPHEC_HE202245/assets/145661967/8811cf5e-b75b-4d16-95a0-8e8998592420)
+
+Code DDL de la structure:
+
+```
+CREATE TABLE PRODUIT (
+    NUMPROD INT NOT NULL,
+    LIBELLE VARCHAR(255) NOT NULL,
+    PRIMARY KEY (NUMPROD)
+);
+
+CREATE TABLE COMPOSITION (
+    NUMCOMPOSITE INT NOT NULL,
+    NUMCOMPOSANT INT NOT NULL,
+    QTTCOMPOSANT INT NOT NULL,
+    PRIMARY KEY (NUMCOMPOSITE, NUMCOMPOSANT),
+    FOREIGN KEY (NUMCOMPOSITE) REFERENCES PRODUIT(NUMPROD),
+    FOREIGN KEY (NUMCOMPOSANT) REFERENCES PRODUIT(NUMPROD)
+);
+```
