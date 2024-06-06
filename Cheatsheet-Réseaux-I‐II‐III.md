@@ -447,3 +447,12 @@ interface range xx/x-x
  switchport mode trunk
  channel-group 2 mode on
 ```
+
+# VTP
+
+```
+vtp domain xxx
+vtp version 2
+vtp password xxx
+vtp mode server/client
+```
